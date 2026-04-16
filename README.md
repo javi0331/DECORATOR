@@ -7,8 +7,69 @@ Sistema de configuración de vehículos Kia Picanto usando el patrón de diseño
 El Kia Picanto viene en cuatro versiones principales, cada una con diferentes niveles de equipamiento. Este sistema utiliza el **patrón Decorator** para agregar características de manera dinámica sin modificar la clase base del vehículo.
 
 ## 💾 Diagrama UML
+
 ```mermaid
-classDiagram class Vehicle { <<interface>> +getDescription() String +getPrice() double +showFeatures() void } class KiaPicanto { +getDescription() String +getPrice() double +showFeatures() void } Vehicle <|.. KiaPicanto class VehicleDecorator { <<abstract>> #vehicle: Vehicle +VehicleDecorator(vehicle: Vehicle) +getDescription() String +getPrice() double +showFeatures() void } Vehicle <|.. VehicleDecorator class VibrantMT { +VibrantMT(vehicle: Vehicle) +getDescription() String +getPrice() double +showFeatures() void } class ZenithMT { +ZenithMT(vehicle: Vehicle) +getDescription() String +getPrice() double +showFeatures() void } class ZenithAT { +ZenithAT(vehicle: Vehicle) +getDescription() String +getPrice() double +showFeatures() void } class GTLineAT { +GTLineAT(vehicle: Vehicle) +getDescription() String +getPrice() double +showFeatures() void } VehicleDecorator <|-- VibrantMT VehicleDecorator <|-- ZenithMT VehicleDecorator <|-- ZenithAT VehicleDecorator <|-- GTLineAT VehicleDecorator --> Vehicle
+classDiagram
+
+class Vehicle {
+    <<interface>>
+    getDescription() String
+    +getPrice() double
+    +showFeatures() void
+}
+
+class KiaPicanto {
+    +getDescription() String
+    +getPrice() double
+    +showFeatures() void
+}
+
+Vehicle <|.. KiaPicanto
+
+class VehicleDecorator {
+    <<abstract>>
+    #vehicle: Vehicle
+    +VehicleDecorator(vehicle: Vehicle)
+    +getDescription() String
+    +getPrice() double
+    +showFeatures() void
+}
+
+Vehicle <|.. VehicleDecorator
+
+class VibrantMT {
+    +VibrantMT(vehicle: Vehicle)
+    +getDescription() String
+    +getPrice() double
+    +showFeatures() void
+}
+
+class ZenithMT {
+    +ZenithMT(vehicle: Vehicle)
+    +getDescription() String
+    +getPrice() double
+    +showFeatures() void
+}
+
+class ZenithAT {
+    +ZenithAT(vehicle: Vehicle)
+    +getDescription() String
+    +getPrice() double
+    +showFeatures() void
+}
+
+class GTLineAT {
+    +GTLineAT(vehicle: Vehicle)
+    +getDescription() String
+    +getPrice() double
+    +showFeatures() void
+}
+
+VehicleDecorator <|-- VibrantMT
+VehicleDecorator <|-- ZenithMT
+VehicleDecorator <|-- ZenithAT
+VehicleDecorator <|-- GTLineAT
+VehicleDecorator --> Vehicle
 ```
 
 ## 🚗 Versiones Disponibles
@@ -83,32 +144,6 @@ javac -d bin src/**/*.java src/*.java
 ```bash
 java -cp bin Main
 ```
-
-## 📊 Salida Esperada
-╔════════════════════════════════════════════════════════════╗
-║        DECORATOR PATTERN - KIA PICANTO VERSIONS           ║
-╚════════════════════════════════════════════════════════════╝
-████████████████████████████████████████████████████████████
-VERSION 1: VIBRANT MT
-████████████████████████████████████████████████████████████
-=== KIA PICANTO BASE ===
-Motor: 1.0L 3 cilindros
-Potencia: 67 HP
-Frenos ABS
-Bolsas de aire frontales
---- VIBRANT MT FEATURES ---
-✓ Transmisión manual 5 velocidades
-✓ Aire acondicionado
-✓ Radio AM/FM con USB
-✓ Dirección asistida eléctrica
-✓ Espejos eléctricos
-✓ Vidrios eléctricos delanteros
-────────────────────────────────────────────────────────────
-MODELO: Kia Picanto Base + Vibrant MT
-PRECIO: $47.500.000,00
-────────────────────────────────────────────────────────────
-
-## 🎓 Conceptos Clave
 
 ### Component (Vehicle)
 
